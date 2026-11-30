@@ -1,0 +1,5 @@
+seed 20261130, 2000 random rational instances
+M1 common information: fixed point of the pricing rule; B = (kap, 1-kap), G = (-kap, kap) for every gain
+M2 dispersed information: fixed point solved exactly; slope of (P, y) on u is still B + G k; the response to s changes with the rule
+M3 anticipation: exact error of the two-gain transport formula
+ALL MICRO CHECKS PASSED

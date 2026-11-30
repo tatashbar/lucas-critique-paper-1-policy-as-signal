@@ -1,0 +1,900 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+% Fonts: Latin Modern with T1 encoding if the package is installed; otherwise the default Computer Modern
+% fonts. Build with: pdflatex --disable-installer (twice).
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\emergencystretch=3em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\range}{\operatorname{range}}
+\newcommand{\Ss}{\Sigma_s}
+\newcommand{\Sxi}{\Sigma_\xi}
+\newcommand{\Sx}{\Sigma_x}
+\newcommand{\shat}{\hat s}
+\newcommand{\Rg}{\mathcal{R}}
+\newcommand{\Cs}{\mathcal{C}}
+\newcommand{\tr}{^{\top}}
+
+\title{Policy-Rule Counterfactuals after the Lucas Critique,\\ Paper 1:
+When the policy instrument is also a signal}
+\author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
+those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
+IMF management.}}
+\date{Version v1.0, 30 November 2026}
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Policy-Rule Counterfactuals after the Lucas Critique, Paper 1: When the policy instrument is also a signal}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a policy instrument responds to information that the public does not have, a movement of the
+instrument has a direct effect and an effect through what the public infers, and a change of the
+policy rule changes the second effect even if the instrument path is the same. That the
+informativeness of a signal depends on the rule is as old as Lucas (1973, 1976), and that one
+reduced-form slope mixes the two effects is known. The identification result of McKay and Wolf (2023)
+assumes that policy matters only through the instrument path and does not apply; their supplement
+gives a counterexample and no remedy. This paper gives a complete identification analysis of a
+simple linear-Gaussian model with both channels. With regimes whose signal-extraction gains are
+known, the set of rule counterfactuals consistent with the data is an explicit affine set; it is a
+point if and only if the change of the gain lies in the span of the observed gain differences, and
+is otherwise unbounded. One regime never suffices, even if the policymaker's information, the policy
+shocks and the public's beliefs are observed afterwards. An experiment that the public knows about
+has the same identifying power whether or not the public can tell it apart from ordinary policy,
+provided that in the second case the regime without the experiment is also observed; a secret
+experiment has none. The reduced form carries over unchanged to exactly one other rule, and the
+error of the policy-shock construction has a closed form. When the gains are unknown, two regimes
+with a known ratio of response coefficients identify everything from instrument and outcome alone,
+except for a conjugate pair of rules (nothing) and a sign flip (bounds). In a dynamic model with a
+Kalman-filtering public, one regime identifies both channels under an exclusion restriction on the
+lags of the direct channel, if and only if a rank condition on the filter holds. The statements are
+elementary; all formulas are checked by programs in exact arithmetic. The results have not yet been
+peer reviewed.
+\end{abstract}
+
+\section{Introduction}
+
+Lucas (1976) warned that reduced-form relations estimated under one policy rule need not hold under
+another. McKay and Wolf (2023) showed that, in linearised models in which private behaviour depends
+on policy only through the current and expected path of the instrument, the causal effects of policy
+shocks are enough to compute the effect of any change of rule. They name asymmetric information as
+the leading case outside their result: if the policymaker reacts to information that the public does
+not have, the instrument is a signal, and the rule shapes what the signal reveals.
+
+This paper studies the simplest model with that feature. A fundamental $s$ is seen by the
+policymaker only. The instrument is $u=\Phi s+\varepsilon$. The public knows the rule, sees $u$, and
+forms the belief $\shat=\E[s\mid u]=Ku$; the gain $K$ depends on the rule. Outcomes are
+$y=Bu+G\shat+\xi$: $B$ is the direct channel, $G$ the information channel, and both are the same
+under all rules. The reduced form is $y=(B+GK)u+\xi$. The question is what data identify the response
+$B+GK^{*}$ under a rule that has not been observed.
+
+Section~\ref{sec:known} separates what is known from what is added. Section~\ref{sec:setting} gives
+the setting, an economy in which $B$ and $G$ are derived, and what breaks their invariance.
+Sections~\ref{sec:bench} to~\ref{sec:unknown} treat the static model, Section~\ref{sec:examples}
+gives worked examples, Section~\ref{sec:dynamic} the dynamic model. Section~\ref{sec:programs}
+describes the programs, Section~\ref{sec:not} what is not established.
+
+\section{What is known and what is added}\label{sec:known}
+
+\paragraph{Known.}
+\begin{itemize}
+\item The informativeness of a signal depends on the policy rule or on the variance of policy:
+Lucas (1972, 1973, 1976), King (1982), Cukierman and Meltzer (1986), and the literature on the
+signalling channel of monetary policy (Melosi 2017; Han and Jia 2023; Jia 2026). McKay and Wolf (2023,
+Supplement A.2) show in an island model that the response coefficient of the private sector depends
+on the rule.
+\item A reduced-form slope is the sum of a direct and an information effect and cannot separate
+them: Han and Jia (2023) say so for regressions of forecast revisions on policy surprises. That one
+regime cannot decide between structures with different policy implications is the result of
+Sargent (1976): the reduced form of an outcome on current and lagged values of the instrument
+(his equation (4)) and the form in which only the innovations of the instrument enter (his
+equation (6)) have identical residuals in one estimation period, so evidence from a single
+period ``can never settle'' which of them is invariant to a change of rule. He adds that reduced
+forms for subperiods or countries with different rules can shed light on it, and points to Lucas
+(1973).
+\item Comparing slopes across regimes with different variances as the identifying design: Lucas
+(1973), who tests his model on the relation between a variance and a slope across countries. The
+two-regime logic of this paper is that design, with the policy instrument itself as the signal.
+\item The gain is not monotone in the rule coefficient: Han and Jia (2023, Proposition 3).
+\item Identification of the coefficient on an expectation by lags that the structural equation
+excludes. Wallis (1980, Section 3.1) gives the order condition that there be no more expectations
+variables than exogenous variables and notes that the forecast must be a function of past values
+not present in the model. Pesaran (1981, Section 2.3) shows for a rational-expectations model with
+$m$ lags of the exogenous variables, when the exogenous process is autoregressive of order $q$, that
+identification requires $q>m$ together with a rank condition, and that without prior knowledge of
+the lag lengths the rational-expectations model and a general distributed lag model are
+observationally equivalent. McCallum (1979) had made the corresponding point about Sargent's
+equivalence: if lagged innovations of the instrument are excluded from the structural equation,
+the lag polynomial of the reduced form is proportional to that of the instrument's autoregression
+(his equation (3)), a testable restriction within one regime; if lagged innovations are allowed
+(his equation (4)) the restriction disappears; and the restriction needs either a known order of
+serial correlation of the disturbance or an instrument known to be exogenous (his Section IV).
+Cross-equation restrictions identify structural parameters from the law of motion of a forcing
+variable: Wallis (1980), Hansen and Sargent (1980); the lag structure of a signal-extraction
+response is in Lucas (1976, Section 5.1).
+\item Regime variation as a source of policy causal effects when policy matters only through the
+instrument path: McKay and Wolf (2023, Supplement A.4), Manuel and Wolf (2026); the latter note that
+models with informational asymmetries are not covered. Within one equilibrium, policy variation that
+the public does not read as a change of strategy identifies the response under the prevailing rule:
+Kocherlakota (2019). Counterfactuals when information is latent are treated for finite games by
+Bergemann, Brooks and Morris (2022).
+\item The empirical literature separates policy shocks from information shocks (Nakamura and
+Steinsson 2018; Jarocinski and Karadi 2020, 2026; Bauer and Swanson 2023). It does not identify a rule
+counterfactual. Nakamura and Steinsson treat the information share of a surprise as a constant; in
+the model here the corresponding object, $\phi k(\phi)$, depends on the rule.
+\end{itemize}
+
+\paragraph{Added, to our knowledge.} All of it is elementary.
+\begin{itemize}
+\item The exact identified set of a rule counterfactual and the span condition, with a transport
+formula and the number of regimes needed (Theorem~\ref{thm:set}, Corollary~\ref{cor:count}).
+\item Observing beliefs, shocks or the fundamental within one regime does not help, and a belief
+measure receives coefficient zero in the outcome regression (Theorem~\ref{thm:set}(d),
+Corollary~\ref{cor:belief}); information that reaches the public outside the instrument does help
+(Proposition~\ref{prop:signals}).
+\item Labeled and announced experiments have the same identifying power
+(Theorem~\ref{thm:exp}).
+\item The exact error of the policy-shock construction (Proposition~\ref{prop:error}).
+\item The cases with unknown gains: two regimes with a known ratio, the sign-flip bounds and the
+conjugate pair (Theorem~\ref{thm:unknown}).
+\item Given the exclusion restriction on lags, the necessary and sufficient rank condition on the
+filter (Theorem~\ref{thm:rank}), and the result on anticipation effects
+(Proposition~\ref{prop:antic}).
+\item An economy in which $B$ and $G$ are derived, with the robustness of the slope formulas to
+dispersed information (Section~\ref{sec:micro}).
+\end{itemize}
+
+\paragraph{Relation of the results to these papers.} Corollary~\ref{cor:one} and
+Theorem~\ref{thm:rank}(c) are one-regime equivalence results in the sense of Sargent (1976), for a
+different pair of structures: his are a response to the instrument and a response to its
+innovations; ours are the direct channel and the information channel of the same instrument
+movement. His paper has no identified set, no condition on regimes, and does not consider data on
+beliefs; Theorem~\ref{thm:set} supplies these for the model here, and makes his remark on regimes
+exact (the span condition). The mechanism of Theorem~\ref{thm:rank}(b) and of
+Theorem~\ref{thm:scalar} is that of McCallum (1979), Wallis (1980) and Pesaran (1981): a
+restriction on lags in the structural equation turns the law of motion of the instrument into a
+cross-equation restriction. The finite memory $m$ of the direct channel plays the role of
+Pesaran's $m$ and of McCallum's exclusion of lagged innovations; the infinite memory of the filter
+plays the role of Pesaran's $q>m$; the independence of the instrument process from the outcome
+disturbance is McCallum's exogeneity case. What is specific here is the object: the expectation is
+the filtered estimate of a fundamental that the public never observes, the filter depends on the
+policy rule, the condition is stated on the filter ($\mathcal{C}\cap\ker F=\{0\}$), and the result
+is used for a rule counterfactual. None of the four papers has a signal-extraction problem with a
+rule-dependent gain. The dynamic results are therefore an application of a known mechanism, not a
+new identification principle. Pesaran (1987) and Lucas (1972) were not read.
+
+\section{Setting}\label{sec:setting}
+
+\subsection{Static model}
+
+\begin{itemize}
+\item \emph{Fundamental.} $s\in\R^{n}$, $s\sim N(0,\Ss)$, $\Ss$ positive definite. Only the
+policymaker observes $s$.
+\item \emph{Regime.} A regime is a pair $(\Phi,R)$: the instrument is $u=\Phi s+\varepsilon\in\R^{p}$,
+$\varepsilon\sim N(0,R)$ independent of $s$, with $V=\Phi\Ss\Phi\tr+R$ positive definite.
+$\varepsilon$ is the policy shock.
+\item \emph{Public information.} The public observes $u$ and knows the regime and $\Ss$ (rational
+expectations). Its belief is $\shat=\E[s\mid u]=Ku$ with the \emph{gain} $K=\Ss\Phi\tr V^{-1}$, an
+$n\times p$ matrix.
+\item \emph{Outcome.} $y=Bu+G\shat+\xi\in\R^{q}$, $\xi\sim N(0,\Sxi)$ independent of
+$(s,\varepsilon)$. $B$ is the \emph{direct channel}, $G$ the \emph{information channel}.
+\item \emph{Invariance.} $B$, $G$, $\Sxi$, $\Ss$ are the same in all regimes.
+\item \emph{Reduced form.} $y=Mu+\xi$ with $M=B+GK$.
+\end{itemize}
+For $n=p=q=1$ we write $u=\phi s+\varepsilon$, $\Var(s)=\sigma_s^{2}$, $\Var(\varepsilon)=\sigma_\varepsilon^{2}$,
+$k(\phi)=\phi\sigma_s^{2}/(\phi^{2}\sigma_s^{2}+\sigma_\varepsilon^{2})$ and slope $m=\beta+\gamma k(\phi)$.
+
+\emph{Estimand.} For a counterfactual regime $(\Phi^{*},R^{*})$ with gain $K^{*}$: the response
+matrix $M^{*}=B+GK^{*}$, the population regression of outcomes on the instrument under the new rule.
+The response of outcomes to the fundamental under the new rule is $M^{*}\Phi^{*}$ and the outcome
+variance is $M^{*}V^{*}M^{*\top}+\Sxi$; both are functions of $M^{*}$ and of quantities that do not
+involve $(B,G)$.
+
+\emph{Data.} For each observed regime $j=1,\dots,J$ the joint distribution of $(u,y)$ is known
+(population identification, no sampling error). Further observables are introduced where used.
+
+\emph{Identification.} Two parameter values are observationally equivalent if they give the same
+joint distribution of the observables in every observed regime. The identified set of $M^{*}$ is the
+set of its values over the equivalence class of the true parameter.
+
+\subsection{Relation to the assumptions of McKay and Wolf (2023)}
+
+Kept: linearity; a private-sector block that is the same under all rules (here $B$, $G$, $\Sxi$);
+policy shocks. Dropped: the restriction that the private block depends on policy only through the
+instrument path. Here it depends on the path ($Bu$) and on what the path reveals ($G\shat$), and the
+map from path to belief depends on the rule. With $G=0$ the model satisfies their restriction.
+Added: the rule responds to information that the public does not see; the public knows the rule.
+
+\subsection{An economy in which \texorpdfstring{$B$ and $G$}{B and G} are derived, and what breaks their invariance}\label{sec:micro}
+
+\emph{Economy (in logs).} Nominal demand $u$ is the instrument, $P$ the price level, $y=u-P$ output,
+$s$ natural output, seen by the policymaker only; the rule is $u=\phi s+\varepsilon$. A share
+$\lambda$ of firms has prices fixed at zero; the other firms see $u$ and set
+$p=\E[P+\alpha(y-s)\mid u]$ with $\alpha>0$. Then $P=(1-\lambda)p$, and since everything on the right
+is a function of $u$,
+\[
+P=\kappa_{0}(u-\shat),\qquad y=(1-\kappa_{0})u+\kappa_{0}\shat,\qquad
+\kappa_{0}=\frac{(1-\lambda)\alpha}{\lambda+(1-\lambda)\alpha},
+\]
+with $\shat=k(\phi)u$. For the outcome vector $(P,y)$: $B=(\kappa_{0},1-\kappa_{0})\tr$,
+$G=(-\kappa_{0},\kappa_{0})\tr$. They depend on price stickiness and on the slope of the pricing rule,
+not on the policy rule, which enters only through the gain.
+
+\emph{Dispersed information.} If each flexible firm also sees a private signal $x_i=s+e_i$, its
+weight on that signal depends on $\Var(s\mid u)$, hence on the rule, and the response of $(P,y)$ to
+$s$ at given $u$ changes with the regime. But the average belief is $\E[s\mid u]$ plus a term with
+conditional mean zero given $u$, and the pricing weights sum to one, so the regression of $(P,y)$ on
+$u$ still has slope $B+Gk(\phi)$ with the same $B$, $G$. The slope formulas (the transport formula of
+Theorem~\ref{thm:set}(c), Corollary~\ref{cor:count}, Proposition~\ref{prop:error} and the formulas of
+Theorem~\ref{thm:unknown}) remain valid. The identified sets are derived for the model of
+Section~3.1, where the residual of the outcome on the instrument has the same law in all regimes;
+with dispersed information that residual contains a multiple of $s-k(\phi)u$, whose variance
+depends on the regime, and the identified-set and impossibility statements are not shown for
+that economy.
+
+\emph{What breaks the invariance.} (i) Anticipation: if outcomes load on expected future policy, the
+coefficient on the belief depends on the rule (Proposition~\ref{prop:antic}), and the two-gain
+formula returns wrong numbers. (ii) Signals that are equilibrium prices, as in the island model of
+McKay and Wolf's Supplement A.2: $B$ and $G$ stay invariant but the gain is an equilibrium object,
+not the function $K(\Phi,R)$ above; Theorem~\ref{thm:set} holds with the equilibrium gains, the
+formulas for a new-rule gain in Section~\ref{sec:unknown} do not. (iii) Dependence on posterior
+variances, on higher-order beliefs with weights that do not sum to one, or uncertainty of the public
+about the rule. In these cases the transport formula of Theorem~\ref{thm:set}(c) is not valid.
+
+\subsection{Dynamic model}
+
+$s_{t+1}=Fs_t+w_{t+1}$, $w_t\sim N(0,Q)$ i.i.d.\ with $Q$ positive semidefinite, spectral radius of
+$F$ below one, stationary; $u_t=\Phi s_t+\varepsilon_t$, $\varepsilon_t\sim N(0,R)$ i.i.d., $R$
+positive definite, independent of $w$. The public observes $u_t,u_{t-1},\dots$ and knows the regime;
+$\shat_t=\E[s_t\mid u_t,u_{t-1},\dots]$. Outcome:
+\[
+y_t=\sum_{j=0}^{m}B_ju_{t-j}+\Gamma\shat_t+\xi_t ,
+\]
+with $\xi$ a stationary process independent of $(w,\varepsilon)$. $m$ is the memory of the direct
+channel. Data: the joint second-order structure of $(u_t,y_t)$ in one regime.
+
+\section{Benchmark}\label{sec:bench}
+
+\begin{proposition}[known]\label{prop:bench}
+In the scalar static model $\E[s\mid u]=ku$ with $k=\phi\sigma_s^{2}/(\phi^{2}\sigma_s^{2}+\sigma_\varepsilon^{2})$,
+and $\E[y\mid u]=(\beta+\gamma k)u$. With two regimes whose gains $k_1\neq k_2$ are known,
+$\gamma=(m_2-m_1)/(k_2-k_1)$ and $\beta=m_1-\gamma k_1$.
+\end{proposition}
+
+\begin{proof}
+$\Cov(s,u)=\phi\sigma_s^{2}$, $\Var(u)=\phi^{2}\sigma_s^{2}+\sigma_\varepsilon^{2}$, and for jointly
+Gaussian variables the conditional expectation is the linear projection. Then
+$y=(\beta+\gamma k)u+\xi$ with $\xi$ independent of $u$. The two slopes give two linear equations in
+$(\beta,\gamma)$ with determinant $k_2-k_1$.
+\end{proof}
+
+\begin{lemma}[the gain as a function of the rule]\label{lem:gain}
+Let $r=\sigma_\varepsilon^{2}/\sigma_s^{2}$. Then $k(\phi)=\phi/(\phi^{2}+r)$ and
+\[
+k(\phi)-k(\phi')=\frac{(\phi-\phi')(r-\phi\phi')}{(\phi^{2}+r)(\phi'^{2}+r)} ,
+\]
+so for $r>0$ two rules $\phi\neq\phi'$ have the same gain if and only if $\phi\phi'=r$. The gain is
+largest at $\phi=\sqrt r$, where $k=1/(2\sqrt r)$. For $\phi\neq0$ we call $r/\phi$ the
+\emph{conjugate} of the rule $\phi$. (With $r=0$ the gain $1/\phi$ is injective.)
+\end{lemma}
+
+\begin{proof}
+On a common denominator the numerator is $\phi(\phi'^{2}+r)-\phi'(\phi^{2}+r)=(\phi-\phi')(r-\phi\phi')$.
+The maximum follows from $(\phi-\sqrt r)^{2}\ge0$.
+\end{proof}
+
+\section{The identified set with known gains}\label{sec:set}
+
+\begin{theorem}\label{thm:set}
+In the static model let the gains $K_1,\dots,K_J$ of the observed regimes and the gain $K^{*}$ of the
+counterfactual regime be known, and let $\Rg=\sum_{j=2}^{J}\range(K_j-K_1)\subseteq\R^{n}$
+($\Rg=\{0\}$ if $J=1$).
+\begin{itemize}
+\item[(a)] The parameters observationally equivalent to $(B,G,\Sxi)$ are exactly
+$(B-DK_1,\;G+D,\;\Sxi)$ with $D$ a $q\times n$ matrix that vanishes on $\Rg$.
+\item[(b)] The identified set of $M^{*}$ is $\{M^{*}+D(K^{*}-K_1): D \text{ vanishes on } \Rg\}$. It
+is a single point if and only if
+\begin{equation}\label{eq:rc}
+\range(K^{*}-K_1)\subseteq\Rg .
+\end{equation}
+If \eqref{eq:rc} fails, take $v$ with $(K^{*}-K_1)v\notin\Rg$: the identified set of $M^{*}v$ is all
+of $\R^{q}$.
+\item[(c)] (Transport formula.) If \eqref{eq:rc} holds, write
+$K^{*}-K_1=\sum_{j\ge2}(K_j-K_1)W_j$ with $p\times p$ matrices $W_j$. Then
+$M^{*}=M_1+\sum_{j\ge2}(M_j-M_1)W_j$, whatever representation is chosen.
+\item[(d)] Statements (a) to (c) are unchanged if, in every observed regime, the econometrician also
+observes $s$, $\varepsilon$ and the belief $\shat$, exactly or with independent measurement error.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+In regime $j$ the vector $(u,y)$ is Gaussian with mean zero, $\Var(u)=V_j$, $\Cov(y,u)=M_jV_j$,
+$\Var(y)=M_jV_jM_j\tr+\Sxi$. $V_j$ does not depend on $(B,G,\Sxi)$ and is positive definite, so the law
+in regime $j$ determines and is determined by $(M_j,\Sxi)$. Hence $(B',G',\Sxi')$ is equivalent to
+$(B,G,\Sxi)$ iff $\Sxi'=\Sxi$ and $B'+G'K_j=B+GK_j$ for all $j$. With $D=G'-G$ this reads $B'-B=-DK_j$
+for all $j$, that is $B'=B-DK_1$ and $D(K_j-K_1)=0$ for $j\ge2$, which is (a). For (b),
+$B'+G'K^{*}=B-DK_1+GK^{*}+DK^{*}=M^{*}+D(K^{*}-K_1)$. If \eqref{eq:rc} holds this equals $M^{*}$. If
+not, let $w=(K^{*}-K_1)v\notin\Rg$; extending a basis of $\Rg$ by $w$ to a basis of $\R^{n}$, a linear
+map $D$ can be prescribed to vanish on $\Rg$ and to take any value in $\R^{q}$ at $w$. For (c),
+$G(K^{*}-K_1)=\sum G(K_j-K_1)W_j=\sum(M_j-M_1)W_j$. For (d): in regime $j$ the vector
+$(s,\varepsilon,u,\shat,y)$ equals $(s,\varepsilon,\Phi_js+\varepsilon,K_ju,M_ju+\xi)$; under an
+equivalent parameter $M_j$ and the law of $\xi$ are the same, so it is the same random vector, and
+adding independent measurement error to $\shat$ changes nothing.
+\end{proof}
+
+\begin{corollary}[one regime]\label{cor:one}
+With $J=1$ the identified set of $M^{*}v$ is all of $\R^{q}$ for every $v$ with $K^{*}v\neq K_1v$, and
+a point for the others. A single regime identifies the response under a new rule only in the
+directions in which the new rule leaves the gain unchanged, and this is not helped by observing the
+policymaker's information, the policy shocks or the public's beliefs after the fact. In the scalar
+model the counterfactual slope is identified from one regime if and only if $k^{*}=k_1$.
+\end{corollary}
+
+\begin{corollary}[two gains; number of regimes]\label{cor:count}
+In the scalar model with $k_1\neq k_2$, $m^{*}=m_1+(m_2-m_1)(k^{*}-k_1)/(k_2-k_1)$ for every $k^{*}$.
+In general $(B,G)$ is identified iff $\Rg=\R^{n}$, which requires $(J-1)\min(n,p)\ge n$; for instance
+three regimes when two fundamentals move one instrument.
+\end{corollary}
+
+\begin{corollary}[a belief measure does not help within a regime]\label{cor:belief}
+Let $f=\shat+\nu$ with $\nu$ independent of $(s,\varepsilon,\xi)$ and of positive definite variance.
+In one regime the population regression of $y$ on $(u,f)$ has coefficients $(M,0)$: the belief measure
+receives coefficient zero whatever $G$ is. The regression of $f$ on $u$ has coefficient $K$.
+\end{corollary}
+
+\begin{proof}
+$y-Mu=\xi$ is independent of $(u,f)$ and $\Var(u,f)$ is nonsingular; $\Cov(f,u)=KV$.
+\end{proof}
+
+Inside a regime the belief is an exact linear function of the instrument, $\shat=Ku$. The information
+channel cannot be separated from the instrument channel by any amount of data on the same regime.
+What is needed is variation in the map from instrument to belief (Theorem~\ref{thm:set}), or
+variation in beliefs at a given instrument (Proposition~\ref{prop:signals}), or variation in the
+instrument at given beliefs (Theorem~\ref{thm:exp}). McKay and Wolf (2023, Supplement A.4) and Manuel
+and Wolf (2026) also use regime variation, but in models where policy matters only through the
+instrument path: there a second regime is another source of the same causal effects; here it is
+necessary, because the causal effect itself changes with the regime.
+
+\section{Belief variation that the instrument does not span}
+
+Suppose that in regime $j$ the public also observes $z=\Psi s+\eta$ with $\eta\sim N(0,\Sigma_\eta)$,
+$\Sigma_\eta$ positive definite, independent of the rest, and that the econometrician observes
+$(u,z,y)$. Let $\tilde z=z-\E[z\mid u]$.
+
+\begin{proposition}\label{prop:signals}
+$\shat=\E[s\mid u,z]=K_ju+L_j\tilde z$ with $L_j=\Cov(s,\tilde z)\Var(\tilde z)^{-1}$, and
+$\range(L_j)=\Var(s\mid u)\,\range(\Psi\tr)$. The regression of $y$ on $(u,\tilde z)$ has coefficients
+$(M_j,GL_j)$. Theorem~\ref{thm:set} holds with $\Rg$ replaced by $\Rg+\sum_j\range(L_j)$. In
+particular one regime identifies $M^{*}$ iff $\range(K^{*}-K_1)\subseteq\Var(s\mid u)\range(\Psi\tr)$;
+in the scalar model with $K^{*}\neq K_1$, iff the instrument is not fully revealing and $\Psi\neq0$.
+\end{proposition}
+
+\begin{proof}
+The projection on $(u,z)$ is the projection on $u$ plus the projection on the part of $z$ orthogonal
+to $u$; $\Cov(s,\tilde z)=\Cov(s-\E[s\mid u],\Psi s+\eta)=\Var(s\mid u)\Psi\tr$. Then
+$y=M_ju+GL_j\tilde z+\xi$ with uncorrelated regressors of nonsingular variance, so $M_j$ and $GL_j$
+are identified, and an equivalent parameter must in addition satisfy $DL_j=0$. The rest is as in
+Theorem~\ref{thm:set}.
+\end{proof}
+
+This is the formal content of ``separately identified information shocks'': news about the
+fundamental that reaches the public by another route moves beliefs at a given instrument. If the
+belief is observed with error, $z$ is an instrument for it.
+
+\section{Experiments}
+
+Fix a regime $(\Phi,R)$ with gain $K$ and variance $V$. An \emph{experiment} adds to the instrument an
+independent $x\sim N(0,\Sx)$: $u=\Phi s+\varepsilon+x$. Three information structures: \emph{labeled}
+(the public observes $x$); \emph{announced} (the public knows that experiments with variance $\Sx$ are
+run but observes only $u$); \emph{secret} (the public does not know and treats $u$ as generated by
+$(\Phi,R)$).
+
+\begin{theorem}\label{thm:exp}
+\begin{itemize}
+\item[(a)] Labeled: $\shat=K(u-x)$ and $y=M(u-x)+Bx+\xi$. The data $(u,x,y)$ identify $M$ and
+$B\Sx$; the equivalent parameters are $(B-DK,G+D)$ with $DK\Sx=0$.
+\item[(b)] Announced: the public's gain is $K_A=\Ss\Phi\tr(V+\Sx)^{-1}=K-K\Sx(V+\Sx)^{-1}$ and
+$y=(B+GK_A)u+\xi$, whether or not the econometrician observes $x$. Together with data from the
+regime without experiments, the equivalent parameters are $(B-DK,G+D)$ with $D(K_A-K)=0$, which is the
+same condition $DK\Sx=0$.
+\item[(c)] Secret: $y=Mu+\xi$; the experiment adds no restriction.
+\item[(d)] Hence a labeled experiment observed alone, and an announced experiment with the same $\Sx$
+observed together with the regime without experiments, give the same identified set for every
+counterfactual: $M^{*}$ is identified iff $\range(K^{*}-K)\subseteq\range(K\Sx)$. For $\Sx$ positive
+definite this is $\range(K^{*})\subseteq\range(K)$; in the scalar model it holds as soon as $K\neq0$.
+An announced experiment observed alone is a single regime and identifies nothing beyond its own
+reduced form (Corollary~\ref{cor:one}).
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+(a) Given $x$, the public's signal about $s$ is $u-x=\Phi s+\varepsilon$, with gain $K$. $u-x$ and $x$
+are independent, $\Var(u-x)=V$ is positive definite, $\Cov(y,x)=B\Sx$. So the law of $(u,x,y)$
+determines and is determined by $(M,B\Sx,\Sxi)$; an equivalent $(B',G')$ has $B'=B-DK$ (from $M$)
+and $(B'-B)\Sx=0$. (b) The public faces the regime $(\Phi,R+\Sx)$. By
+$(V+\Sx)^{-1}-V^{-1}=-V^{-1}\Sx(V+\Sx)^{-1}$ we get $K_A-K=-K\Sx(V+\Sx)^{-1}$, and since $(V+\Sx)^{-1}$
+is invertible, $D(K_A-K)=0$ iff $DK\Sx=0$. Apply Theorem~\ref{thm:set} with the two regimes. Since
+$y-(B+GK_A)u=\xi$ is independent of $(u,x)$, observing $x$ adds nothing. (c) The public uses $K$ on
+$u$. (d) From (a), (b) and Theorem~\ref{thm:set}(b) with $\Rg=\range(K\Sx)$.
+\end{proof}
+
+What matters is not whether the public can label an intervention but whether it knows the design. A
+labeled experiment reveals $B$ directly, beliefs being held fixed; an announced one changes the gain.
+The two restrict $(B,G)$ in the same way. Part (c) agrees with Kocherlakota (2019).
+
+\section{Where the reduced form carries over, and the error of the policy-shock construction}
+
+\begin{proposition}\label{prop:error}
+Let the new regime have $V^{*}$ positive definite, so that $K^{*}$ exists.
+\begin{itemize}
+\item[(a)] $M^{*}=M_1$ for every $(B,G)$ iff $K^{*}=K_1$; for a given $G$, iff $G(K^{*}-K_1)=0$. In
+the scalar model with common variances and $\gamma\neq0$: iff $\phi^{*}=\phi_1$ or
+$\phi^{*}=r/\phi_1$.
+\item[(b)] In the baseline regime the impulse responses of $(u,y)$ to the fundamental are
+$(\Phi_1,M_1\Phi_1)$ and to the policy shock they are $(I,M_1)$. The construction of McKay and Wolf
+(2023, Proposition 1) for the rule $u=\Phi^{*}s$ adds to the baseline response to $s$ the policy
+shocks $(\Phi^{*}-\Phi_1)s$ that make the new rule hold, and predicts the outcome response
+$M_1\Phi_1+M_1(\Phi^{*}-\Phi_1)=M_1\Phi^{*}$. The true response is $M^{*}\Phi^{*}$. The error is
+\[
+M_1\Phi^{*}-M^{*}\Phi^{*}=-\,G(K^{*}-K_1)\Phi^{*} .
+\]
+If the shocks used are labeled (response $B$ instead of $M_1$), the prediction is
+$M_1\Phi_1+B(\Phi^{*}-\Phi_1)$ and the error is $G(K_1\Phi_1-K^{*}\Phi^{*})$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) $M^{*}-M_1=G(K^{*}-K_1)$, and Lemma~\ref{lem:gain}. (b) Substitution in $y=M(\Phi s+\varepsilon)+\xi$.
+\end{proof}
+
+Under asymmetric information, policy shocks that the public cannot tell from ordinary policy have the
+effect $B+GK_1$, which is not invariant to the rule; the construction is exact only where the gain
+does not move.
+
+\section{Unknown gains}\label{sec:unknown}
+
+\begin{proposition}\label{prop:gains}
+\begin{itemize}
+\item[(i)] If the econometrician observes $(s,u)$ in regime $j$ (the policymaker's information is
+released after the sample; the public does not see it when it forms its belief), then $\Ss$,
+$\Phi_j=\Cov(u,s)\Ss^{-1}$ and $R_j=V_j-\Phi_j\Ss\Phi_j\tr$ are identified, and so is the gain of every
+regime $(\Phi,R)$.
+\item[(ii)] If a belief measure $f=\shat+\nu$ is observed in regime $j$, then
+$K_j=\Cov(f,u)V_j^{-1}$, for any variance of the independent error $\nu$. If moreover $\Phi_1$ is
+known, $R_1=V_1-\Phi_1K_1V_1$, and for every new rule of the form $\Phi^{*}=A\Phi_1$ with noise
+variance $R^{*}$, $K^{*}=K_1V_1A\tr(A\Phi_1K_1V_1A\tr+R^{*})^{-1}$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(i) is immediate. (ii) $\Cov(f,u)=\Cov(\shat,u)=K_jV_j$, and $K_1V_1=\Ss\Phi_1\tr$, so
+$\Ss\Phi^{*\top}=K_1V_1A\tr$ and $\Phi^{*}\Ss\Phi^{*\top}=A\Phi_1K_1V_1A\tr$.
+\end{proof}
+
+By Corollary~\ref{cor:one} none of this identifies the counterfactual from one regime; it supplies
+the gains that Theorems~\ref{thm:set} and~\ref{thm:exp} need.
+
+\paragraph{Two regimes, only instrument and outcome observed.} Scalar model, $q=1$. Regime 1 has
+rule $\phi\neq0$, regime 2 has rule $c\phi$ with $c$ a known real number (``the response was
+doubled''), both with the same unknown noise variance $\tau=\sigma_\varepsilon^{2}>0$. Unknown:
+$\beta,\gamma,\phi,\sigma_s^{2},\tau$. Observed in each regime: $V=\Var(u)$ and the slope $m$. The
+scale of $s$ is not identified (replace $(s,\phi,\gamma)$ by $(s/a,a\phi,a\gamma)$), so let
+\[
+S=\phi^{2}\sigma_s^{2},\qquad \tilde\gamma=\gamma/\phi,\qquad g(c)=\frac{cS}{c^{2}S+\tau}.
+\]
+For the rule $c\phi$: $\Var(u)=V(c)=c^{2}S+\tau$ and $m(c)=\beta+\tilde\gamma g(c)$; the data and every
+counterfactual slope $m(c^{*})$ depend on the parameters only through $(\beta,\tilde\gamma,S,\tau)$.
+
+\begin{theorem}\label{thm:unknown}
+\begin{itemize}
+\item[(a)] If $c^{2}\neq1$ and $c\neq\tau/S$, then $(\beta,\tilde\gamma,S,\tau)$ is identified:
+\[
+S=\frac{V_2-V_1}{c^{2}-1},\quad \tau=V_1-S,\quad g_1=\frac{S}{V_1},\quad g_2=\frac{cS}{V_2},\quad
+\tilde\gamma=\frac{m_2-m_1}{g_2-g_1},\quad \beta=m_1-\tilde\gamma g_1 ,
+\]
+and $m(c^{*})=\beta+\tilde\gamma c^{*}S/(c^{*2}S+\tau)$ for every $c^{*}$.
+\item[(b)] Sign flip, $c=-1$: $V_1=V_2$; $\beta=(m_1+m_2)/2$ and $d=(m_1-m_2)/2=\tilde\gamma S/V_1$
+are identified, the signal share $\rho=S/V_1\in(0,1)$ is not. The identified set of $m(c^{*})$ is
+$\{\beta+d\,c^{*}/(1+(c^{*2}-1)\rho'):0<\rho'<1\}$: the point $\beta$ for $c^{*}=0$, the observed
+slopes for $c^{*}=\pm1$, and otherwise (if $d\neq0$) the open interval with end points $\beta+dc^{*}$
+and $\beta+d/c^{*}$.
+\item[(c)] Conjugate pair, $c=\tau/S\neq1$: $S$ and $\tau$ are identified as in (a), $m_1=m_2$, and
+the identified set of $m(c^{*})$ is the whole real line for every $c^{*}$ other than $1$ and $c$.
+\item[(d)] One regime ($c=1$): the identified set of $m(c^{*})$ is the whole real line for every
+$c^{*}\neq1$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+(a) $V_2-V_1=(c^{2}-1)S$. Then $g_1,g_2$ are known and $g_2-g_1=S(c-1)(\tau-cS)/(V_1V_2)\neq0$, so the
+two slope equations determine $(\beta,\tilde\gamma)$. (b) $g(-1)=-g(1)=-\rho$, so
+$m_1=\beta+\tilde\gamma\rho$, $m_2=\beta-\tilde\gamma\rho$. For any $\rho'\in(0,1)$ the values
+$S'=\rho'V_1$, $\tau'=(1-\rho')V_1$, $\tilde\gamma'=d/\rho'$, $\beta$ reproduce $V_1=V_2$, $m_1$,
+$m_2$, and every parameter consistent with the data is of this form. Then
+$m(c^{*})=\beta+\tilde\gamma'c^{*}S'/(c^{*2}S'+\tau')=\beta+dc^{*}/(1+(c^{*2}-1)\rho')$. The denominator
+is positive and monotone in $\rho'$, with limits $1$ and $c^{*2}$. (c) With $c=\tau/S$, $g_2=g_1$
+(Lemma~\ref{lem:gain}), so $m_1=m_2$ and the only restriction on $(\beta,\tilde\gamma)$ is
+$\beta+\tilde\gamma g_1=m_1$; for $c^{*}\notin\{1,c\}$, $g(c^{*})\neq g_1$ and
+$m(c^{*})=m_1+\tilde\gamma(g(c^{*})-g_1)$ takes every real value. (d) Choose $(S',\tau')$ with
+$S'+\tau'=V_1$ and $\tau'/S'\neq c^{*}$; then $g'(c^{*})\neq g'(1)$ and the argument of (c) applies.
+\end{proof}
+
+The exclusion $c\neq\tau/S$ in (a) can be checked from the data, since $S$ and $\tau$ are identified
+when $c^{2}\neq1$.
+
+\section{Worked examples}\label{sec:examples}
+
+Numbers are produced by \texttt{scripts/worked\_examples.py}.
+
+\emph{1. Two known gains.} $\sigma_s^{2}=1$, $\sigma_\varepsilon^{2}=16/25$, $\beta=-1$, $\gamma=3/2$.
+Rule $\phi=1/2$: $k=50/89$, $m=-14/89\approx-0.1573$. Rule $\phi=2$: $k=25/58$,
+$m=-41/116\approx-0.3534$. New rule $\phi^{*}=1$: $k^{*}=25/41$, and the transport formula gives
+$m^{*}=m_1+(m_2-m_1)(-406/1107)=-7/82\approx-0.0854$, the true value. The conjugate of the first rule
+is $\phi=32/25$: same gain, same slope.
+
+\emph{2. An observationally equivalent pair.} Under the rule $\phi=1/2$ alone, $(\beta,\gamma)=(-1,3/2)$
+and $(-14/89,0)$ (no information channel at all) give the same distribution of every observable. Under
+the new rule they give slopes $-7/82$ and $-14/89$. The policy-shock construction returns $-14/89$;
+its error is $-525/7298\approx-0.0719$.
+
+\emph{3. Unknown gains, known ratio.} With $c=2$: from $V_1=41/25$, $V_2=116/25$, $m_1=-7/82$,
+$m_2=-41/116$ the formulas of Theorem~\ref{thm:unknown}(a) return $S=1$, $\tau=16/25$,
+$\tilde\gamma=3/2$, $\beta=-1$. Had the second regime used the conjugate ratio $c=16/25$, its slope
+would have been $-7/82$ again.
+
+\emph{4. Sign flip.} $m(1)=-7/82$, $m(-1)=-157/82$ give $\beta=-1$, $d=75/82$. For $c^{*}=2$ the
+identified set is the interval $(-89/164,\,34/41)\approx(-0.543,\,0.829)$; the truth is $-0.353$.
+
+\emph{5. Two fundamentals, one instrument} ($\Ss=I$, $R=1$; the rule $(a,b)$ has gain
+$(a,b)\tr/(a^{2}+b^{2}+1)$). With observed rules $(1,0)$ and $(0,1)$ the new rule $(a,b)$ is identified
+exactly when $(a-1)^{2}+(b-1)^{2}=1$, for example $(2,1)$, with $M^{*}=M_1+\tfrac13(M_2-M_1)$; the rule
+$(1,1)$ is not. With a third observed rule $(1,-1)$ every rule is identified; for $(1,1)$,
+$M^{*}=M_1+\tfrac49(M_2-M_1)-\tfrac13(M_3-M_1)$.
+
+\emph{6. Dynamic model, one regime} (Section~\ref{sec:dynamic}; $F=0.9$, $S=1$, $\tau=0.5$,
+$B=(-1,-0.3)$, $\tilde\gamma=1.2$). $\kappa=0.4182$, $\lambda=0.5236$; lag coefficients
+$-0.498,-0.037,0.138,0.072,0.038,\dots$ From them $\lambda=D_3/D_2$,
+$\tilde\gamma=D_2/(\kappa\lambda^{2})=1.2$, $B=(-1,-0.3)$. Under the rule $2\phi$ the lag coefficients
+become $-0.596,-0.181,0.035,0.010,0.003$; under $\phi/2$: $-0.498,0.057,0.254,0.181,0.129$.
+
+\section{The dynamic model}\label{sec:dynamic}
+
+\begin{lemma}[steady-state filter]\label{lem:filter}
+In the dynamic model there is a unique positive semidefinite $P$ with
+$P=F\bigl(P-P\Phi\tr(\Phi P\Phi\tr+R)^{-1}\Phi P\bigr)F\tr+Q$. With $K=P\Phi\tr(\Phi P\Phi\tr+R)^{-1}$
+and $N=(I-K\Phi)F$, the spectral radius of $N$ is below one,
+$I-K\Phi=(I+P\Phi\tr R^{-1}\Phi)^{-1}$ is nonsingular, and $\shat_t=\sum_{j\ge0}N^{j}Ku_{t-j}$.
+\end{lemma}
+
+\begin{proof}
+The standard theorem (Shimkin 2016, Chapter 6, Theorem 1; see also de Souza, Gevers and Goodwin 1986,
+who allow a singular $F$): if $(F,\Phi)$ is detectable and $(F,Q^{1/2})$ stabilisable, the Riccati
+iteration converges from every positive semidefinite start to the unique positive semidefinite
+solution $P$, and $F-K_p\Phi$ is stable for the predictor gain $K_p=FK$. Both hypotheses hold because
+$F$ is stable. Two further steps. (1) The theorem gives stability of $F(I-K\Phi)$;
+$N=(I-K\Phi)F$ is the product in the other order and has the same nonzero eigenvalues. (2) Start the
+filter at date $t-T$ with the stationary prior $\Var(s)$; its output is the projection of $s_t$ on
+$u_t,\dots,u_{t-T}$, which converges in mean square to the projection on the infinite past; the gains
+converge to $K$ and, $N$ being stable, the output converges to $\sum_jN^{j}Ku_{t-j}$. The formula for
+$I-K\Phi$ is the matrix inversion lemma.
+
+For the scalar model we give a complete proof, in the units $\theta_t=\phi s_t$,
+$u_t=\theta_t+\varepsilon_t$, $\Var(\theta)=S$, innovation variance $q=S(1-F^{2})>0$,
+$\tau=\Var(\varepsilon)>0$. Let $P>0$ be the positive root of
+$P^{2}+P(\tau(1-F^{2})-q)-q\tau=0$ (equivalently $P=F^{2}P\tau/(P+\tau)+q$), $\kappa=P/(P+\tau)$,
+$\lambda=F(1-\kappa)$ and $\hat\theta_t=\sum_j\kappa\lambda^{j}u_{t-j}$, so that
+$\hat\theta_t=\lambda\hat\theta_{t-1}+\kappa u_t$. With $e_t=\theta_t-\hat\theta_t$ and $\omega_t$ the
+innovation of $\theta$,
+$e_t=(1-\kappa)(Fe_{t-1}+\omega_t)-\kappa\varepsilon_t=\lambda e_{t-1}+(1-\kappa)\omega_t-\kappa\varepsilon_t$,
+so $e_t=\sum_l\lambda^{l}((1-\kappa)\omega_{t-l}-\kappa\varepsilon_{t-l})$. Since
+$u_{t-i}=\sum_rF^{r}\omega_{t-i-r}+\varepsilon_{t-i}$,
+\[
+\Cov(e_t,u_{t-i})=\lambda^{i}\Bigl(\frac{(1-\kappa)q}{1-\lambda F}-\kappa\tau\Bigr)\qquad(i\ge0),
+\]
+which is zero iff $(1-\kappa)q=\kappa\tau(1-F^{2}(1-\kappa))$, and with $\kappa=P/(P+\tau)$ this is the
+equation for $P$. So $\hat\theta_t$ lies in the span of the history and its error is orthogonal to the
+history: it is the conditional expectation.
+\end{proof}
+
+\begin{lemma}[the lag coefficients are identified]\label{lem:lags}
+If $\sum_j|E_j|^{2}<\infty$ and $\sum_jE_ju_{t-j}=0$ almost surely, then all $E_j=0$. Consequently the
+coefficients $D_j=B_j1\{j\le m\}+\Gamma N^{j}K$ of $y_t=\sum_jD_ju_{t-j}+\xi_t$ are determined by the
+joint second-order structure of $(u_t,y_t)$.
+\end{lemma}
+
+\begin{proof}
+The series converges in mean square because $u$ has a bounded spectral density. $u=\Phi s+\varepsilon$
+with $\varepsilon$ white and independent of $s$, so
+$\Var(\sum_jE_ju_{t-j})\ge\sum_jE_jRE_j\tr$ in the positive semidefinite order, and $R$ is positive
+definite. If two square-summable sequences both make $y_t-\sum_jD_ju_{t-j}$ uncorrelated with the
+history of $u$, their difference gives a combination of the history that is uncorrelated with the
+history, hence zero.
+\end{proof}
+
+Let $\Cs=\sum_{j\ge0}\range(N^{j}K)$, the \emph{reachable belief space}: $\shat_t\in\Cs$, $\Cs$ is
+invariant under $N$, and only the restriction of $\Gamma$ to $\Cs$ matters for the law of the data.
+
+\paragraph{Identifying assumption (finite memory).} The direct channel loads on the current and the
+last $m$ values of the instrument only, with $m$ finite and known. This is an exclusion restriction on
+lags, of the kind used by McCallum (1979), who excludes lagged innovations of the instrument, and by
+Wallis (1980) and Pesaran (1981) to identify rational-expectations models (Pesaran's condition
+$q>m$). It is an assumption, not something the data of one regime can test, and part (c) below is
+the equivalence that returns when it is dropped (Sargent 1976; Pesaran 1981, Section 2.3 and
+concluding remarks). The outcome disturbance may be serially correlated, because the instrument
+process is independent of it.
+
+\begin{theorem}\label{thm:rank}
+Let the filter $(K,N)$ of the observed regime be known (Proposition~\ref{prop:filter}) and let the
+identifying assumption hold.
+\begin{itemize}
+\item[(a)] The parameters observationally equivalent to $((B_j)_{j\le m},\Gamma)$ are exactly
+$((B_j-DN^{j}K)_{j\le m},\Gamma+D)$ with $D$ vanishing on $N^{m+1}\Cs$, together with the same law of
+$\xi$.
+\item[(b)] $(B_0,\dots,B_m)$ and the restriction of $\Gamma$ to $\Cs$ are identified if and only if
+$N^{m+1}\Cs=\Cs$, that is, iff $N$ is injective on $\Cs$, that is, iff $\Cs\cap\ker F=\{0\}$: no
+reachable belief direction is forgotten by the fundamental in one period. This holds whenever $F$ is
+nonsingular, and can hold with a singular $F$. In the scalar model with $\phi\neq0$ and $Q>0$ it holds
+iff $F\neq0$.
+\item[(c)] If the memory of the direct channel is unrestricted ($m=\infty$, square-summable $B_j$),
+the equivalent parameters are $((B_j-DN^{j}K)_{j\ge0},\Gamma+D)$ for arbitrary $D$: nothing about the
+restriction of $\Gamma$ to $\Cs$ is identified, also if the processes $s$, $\varepsilon$ and $\shat$
+are observed by the econometrician after the sample.
+\item[(d)] For a new regime with filter $(K^{*},N^{*})$ and reachable space $\Cs^{*}$, the lag
+coefficients are $D^{*}_j=B_j1\{j\le m\}+\Gamma N^{*j}K^{*}$. Under the condition of (b) they are
+identified iff $\Cs^{*}\subseteq\Cs$ (always in the scalar model with $\phi\neq0$ and $Q>0$ in the
+observed regime). In general the identified set is
+$\{D^{*}_j+D(N^{*j}K^{*}-1\{j\le m\}N^{j}K): D \text{ vanishes on } N^{m+1}\Cs\}$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:lags} two parameters are equivalent iff they give the same $D_j$ for all $j$ and
+the same law of $\xi$. For $j>m$, $(\Gamma'-\Gamma)N^{j}K=0$, i.e.\ $D=\Gamma'-\Gamma$ vanishes on
+$\sum_{j>m}\range(N^{j}K)=N^{m+1}\Cs$; for $j\le m$, $B_j'=B_j-DN^{j}K$. (b) If $N^{m+1}\Cs=\Cs$, $D$
+vanishes on $\Cs$, so $\Gamma'$ and $\Gamma$ agree on $\Cs$ and $B_j'=B_j$. If $N^{m+1}\Cs$ is a proper
+subspace of $\Cs$, a $D$ that vanishes on it and not on $\Cs$ gives an equivalent parameter with a
+different restriction of $\Gamma$. $\Cs$ is finite dimensional and $N\Cs\subseteq\Cs$, so
+$N^{m+1}\Cs=\Cs$ iff $N$ is injective on $\Cs$. By Lemma~\ref{lem:filter}, $I-K\Phi$ is nonsingular,
+so $Nx=0$ iff $Fx=0$. In the scalar model $\Cs=\R$ (as $K\neq0$) and $N=\lambda=F\tau/(P+\tau)$.
+(c) As (a) without the equations for $j>m$; $B_j-DN^{j}K$ is square summable. The vector process
+$(s,\varepsilon,u,\shat,y)$ is the same under equivalent parameters, as in Theorem~\ref{thm:set}(d).
+(d) Substitution.
+\end{proof}
+
+Beliefs load on the whole past of the instrument with weights $N^{j}K$; the direct channel stops
+after $m$ lags. Lags beyond $m$ therefore move beliefs and not the direct channel, and the rank
+condition says that they move the whole reachable belief space. It fails when the private
+information has no persistence in a reachable direction (beliefs about that direction depend on the
+current instrument only, as in the static model); when the instrument reveals the fundamental (in
+the scalar model $\tau=0$ gives $\kappa=1$, $\lambda=0$); and when the direct channel has unrestricted
+memory.
+
+\begin{proposition}\label{prop:filter}
+\begin{itemize}
+\item[(i)] If the econometrician observes the process $(s_t,u_t)$ after the sample, the public never
+seeing $s$ while it filters, and $\Var(s)$ is nonsingular, then $F$, $Q$, $\Phi$, $R$ are identified,
+hence the filter of every regime.
+\item[(ii)] If a belief measure $f_t=\shat_t+\nu_t$ is observed ($\nu$ independent of the instrument
+process), the coefficients $N^{j}K$ are identified. This is all that Theorem~\ref{thm:rank}(a) to (c)
+uses; it does not give the filter of a new regime.
+\item[(iii)] Scalar model, only $u_t$ observed, $F\neq0$, $\phi\neq0$, $Q>0$: with
+$c_h=\Cov(u_t,u_{t-h})$, $F=c_2/c_1$, $S=c_1^{2}/c_2$, $\tau=c_0-S$, and $\kappa$, $\lambda$ follow
+from Lemma~\ref{lem:filter}.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(i) $F=\Cov(s_{t+1},s_t)\Var(s)^{-1}$, $Q=\Var(s)-F\Var(s)F\tr$, $\Phi=\Cov(u_t,s_t)\Var(s)^{-1}$,
+$R=\Var(u)-\Phi\Var(s)\Phi\tr$. (ii) Lemma~\ref{lem:lags} applied to $f$. (iii) $c_0=S+\tau$ and
+$c_h=SF^{h}$ for $h\ge1$.
+\end{proof}
+
+\begin{theorem}[scalar; one regime; only instrument and outcome observed]\label{thm:scalar}
+Let $n=p=q=1$, $F\neq0$, $\phi\neq0$, $\tau>0$, $Q>0$, $m$ finite, and let the second-order structure
+of $(u_t,y_t)$ be known. Then $F,S,\tau,\kappa,\lambda$ are identified, and with
+$\tilde\gamma=\Gamma/\phi$:
+\[
+\tilde\gamma=\frac{D_{m+1}}{\kappa\lambda^{m+1}},\qquad B_j=D_j-\tilde\gamma\kappa\lambda^{j}\quad(j\le m).
+\]
+For the new rule $\phi^{*}=c\phi$ ($c\neq0$ known, same $F$, $Q$, $\tau$) the lag coefficients are
+\[
+D^{*}_j=B_j1\{j\le m\}+\frac{\tilde\gamma}{c}\,\kappa_c\lambda_c^{j},
+\]
+where $\kappa_c=P_c/(P_c+\tau)$, $\lambda_c=F(1-\kappa_c)$ and $P_c$ is the positive root of
+$P^{2}+P(1-F^{2})(\tau-c^{2}S)-c^{2}S(1-F^{2})\tau=0$. For $c=0$, $D^{*}_j=B_j1\{j\le m\}$.
+\end{theorem}
+
+\begin{proof}
+In the units $\theta=\phi s$, $\shat_t=\hat\theta_t/\phi$, so
+$D_j=B_j1\{j\le m\}+\tilde\gamma\kappa\lambda^{j}$, and $\lambda\neq0$ because $F\neq0$ and $\kappa<1$.
+Under the rule $c\phi$ the systematic component is $c\theta$, with variance $c^{2}S$; the belief about
+$s$ is the filtered estimate of $c\theta$ divided by $c\phi$. Apply Lemma~\ref{lem:filter}.
+\end{proof}
+
+The model is overidentified: $D_{m+2}/D_{m+1}$ must equal the $\lambda$ computed from the
+autocovariances of the instrument. Theorem~\ref{thm:scalar} is an application of cross-equation
+restrictions: the law of motion of the instrument pins down the filter, and the filter pins down the
+lag weights of the information channel.
+
+\begin{proposition}[anticipation effects need a second regime]\label{prop:antic}
+Let the hypotheses of Theorem~\ref{thm:scalar} hold in every regime considered, and let
+\[
+y_t=\sum_{j\le m}B_ju_{t-j}+\sum_{h=1}^{H}A_h\,\E[u_{t+h}\mid u_t,u_{t-1},\dots]+G\shat_t+\xi_t .
+\]
+Then $\E[u_{t+h}\mid\cdot]=\phi F^{h}\shat_t$, so the model has the form of Theorem~\ref{thm:rank} with
+$\Gamma=G+a\phi$, $a=\sum_hA_hF^{h}$. Under the rule $c\phi$ the coefficient on the filtered systematic
+component is $e(c)=a+(G/\phi)/c$. (i) One regime identifies $e(1)$, and the identified set of $e(c^{*})$
+is the whole real line for every $c^{*}\notin\{0,1\}$. (ii) Two regimes $c_1=1$, $c_2\notin\{0,1\}$
+identify $a$ and $G/\phi$, hence $e(c^{*})$ for every $c^{*}\neq0$.
+\end{proposition}
+
+\begin{proof}
+$\E[u_{t+h}\mid\cdot]=\Phi\,\E[s_{t+h}\mid\cdot]=\Phi F^{h}\shat_t$ for $h\ge1$. Under $c\phi$ the
+filtered systematic component is $c\phi\shat_t$, with coefficient $(G+ac\phi)/(c\phi)$. (i)
+$(A_1+t,\,G-tF\phi)$ gives the same $e(1)$ for every $t$ and changes $e(c^{*})$ by $tF(1-1/c^{*})$.
+(ii) Two linear equations in $(a,G/\phi)$ with determinant $1/c_2-1$.
+\end{proof}
+
+\section{What the programs check}\label{sec:programs}
+
+The package contains six Python programs (\texttt{scripts/}, with a \texttt{README} giving the exact
+commands and the expected last lines). Each check is an assertion; a failed check stops the program.
+\begin{itemize}
+\item \texttt{benchmark\_check.py}: Proposition~\ref{prop:bench} and Lemma~\ref{lem:gain} on 2,000
+random rational instances, exact.
+\item \texttt{static\_checks.py}: Theorem~\ref{thm:set} (reduced form, transport formula, and, when the
+span condition fails, an explicit second structure with the same joint covariance of all observables
+and another counterfactual), Corollary~\ref{cor:belief}, Propositions~\ref{prop:signals},
+\ref{prop:error}, \ref{prop:gains}, Theorems~\ref{thm:exp} and~\ref{thm:unknown}; exact rational
+matrices.
+\item \texttt{dynamic\_checks.py}: Lemma~\ref{lem:filter} (scalar case exactly; vector case against
+direct Gaussian conditioning on 60 lags, tolerance $10^{-8}$), Theorems~\ref{thm:rank}
+and~\ref{thm:scalar} including the three failures, Proposition~\ref{prop:antic}.
+\item \texttt{micro\_checks.py}: the economy of Section~\ref{sec:micro}, its version with dispersed
+information (fixed point solved exactly), and the exact error of the two-gain formula under
+anticipation effects.
+\item \texttt{worked\_examples.py}: the numbers of Section~\ref{sec:examples}.
+\item \texttt{simulation.py}: a Monte Carlo illustration with synthetic data and a fixed seed. It
+supports the statements and proves nothing.
+\end{itemize}
+The exact checks verify formulas on random instances; the proofs are in the text.
+
+\section{What is not established}\label{sec:not}
+
+\begin{itemize}
+\item \emph{Novelty of the dynamic results.} Sargent (1976), McCallum (1979) and Pesaran (1981) were
+read in full and Wallis (1980) in its Section 3.1. They contain the one-regime equivalence and the
+mechanism of Theorem~\ref{thm:rank}(b), (c) and of Theorem~\ref{thm:scalar}
+(Section~\ref{sec:known}), for responses to observed variables and their innovations; they do not
+contain a filtering problem, a rule-dependent filter or a rule counterfactual. Pesaran (1987) was
+not read. The dynamic results are presented as an application of that mechanism.
+\item \emph{Novelty in general.} The search was by keywords and by reading the papers named in the
+references; the list of works citing McKay and Wolf (2023) was examined in one database only, by
+title. Read in full or in the relevant sections: McKay and Wolf (2023) with its supplement; the
+passages on asymmetric information in Caravello, McKay and Wolf (2026); the model sections of
+Nakamura and Steinsson (2018), Jarocinski and Karadi (2020, working-paper version; 2026), Jia (2026),
+Han and Jia (2023), Kocherlakota (2019, working-paper version), Manuel and Wolf (2026), Lucas (1973;
+1976, Section 5.1), Sargent (1976), McCallum (1979), Pesaran (1981), the identification section of
+Wallis (1980), and the filtering theorem in Shimkin (2016). Read in abstract only: Bergemann,
+Brooks and Morris (2022), Cukierman and Meltzer (1986). Not read: Lucas (1972), Pesaran (1987), King (1982), Hansen and Sargent (1980), de Souza, Gevers and Goodwin (1986, statements
+only), and the published versions of Melosi (2017) and Jarocinski and Karadi (2020).
+\item \emph{The invariance of $B$ and $G$} is an assumption. Section~\ref{sec:micro} gives one economy
+in which it holds and lists what breaks it; it is not tested.
+\item \emph{Scope of the model.} Linear-Gaussian; the public knows the rule; the rule responds to the
+policymaker's private information and not to current outcomes; outcomes depend on beliefs through the
+current posterior mean only. Uncertainty of the public about the rule, learning about a new rule, and
+feedback from outcomes to the instrument are not covered. With lagged beliefs in the outcome equation
+Theorem~\ref{thm:rank} identifies a combination only.
+\item \emph{Vector models with only the instrument observed:} identification of the filter is treated
+in the scalar case only.
+\item \emph{Inference.} Everything is population identification. Near the excluded cases (equal
+gains, a nearly conjugate pair, small $\lambda$) estimators divide by small numbers.
+\item \emph{Data.} No real data are used; all numbers are synthetic.
+\item \emph{Proof checking.} The proofs were read by an independent reader, with the same AI system;
+there is no machine-checked proof.
+\end{itemize}
+
+\section{How this work was carried out}
+
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and
+his own tool, Economic Modeling Studio (``The Studio''),
+\url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
+step-by-step guidance. The author chose the problem, directed the work at each stage, decided which
+results to pursue, set the standards of verification, and required independent re-derivations,
+exact computations and adversarial readings before a claim was kept. Under that direction the AI
+system was used to derive and check proofs, to write the programs, to run the computations and to
+draft the text. The proofs and the survey of the
+literature were each read again independently; these readings relied on the same AI system and may
+therefore share blind spots. The author is responsible for the content and for any errors. The
+results have not yet been peer reviewed.
+
+\paragraph{Licence.} Text: CC BY 4.0. Programs: MIT License.
+
+\begin{thebibliography}{99}
+
+\bibitem{BS} M.~D.~Bauer and E.~T.~Swanson, An alternative explanation for the ``Fed information
+effect'', \emph{American Economic Review} 113(3) (2023), 664--700.
+
+\bibitem{BBM} D.~Bergemann, B.~Brooks and S.~Morris, Counterfactuals with latent information,
+\emph{American Economic Review} 112(1) (2022), 343--368.
+
+\bibitem{CMW} T.~E.~Caravello, A.~McKay and C.~K.~Wolf, Evaluating monetary policy counterfactuals:
+when do we need structural models? Draft of 4 September 2026 (NBER Working Paper 32988).
+
+\bibitem{CM} A.~Cukierman and A.~H.~Meltzer, A theory of ambiguity, credibility, and inflation under
+discretion and asymmetric information, \emph{Econometrica} 54(5) (1986).
+
+\bibitem{dSGG} C.~E.~de Souza, M.~R.~Gevers and G.~C.~Goodwin, Riccati equations in optimal filtering
+of nonstabilizable systems having singular state transition matrices, \emph{IEEE Transactions on
+Automatic Control} 31 (1986), 831--838.
+
+\bibitem{HJ} Z.~Han and C.~Jia, How important is the information effect of monetary policy?
+Federal Reserve Bank of Cleveland Working Paper 23-32 (2023).
+
+\bibitem{HS} L.~P.~Hansen and T.~J.~Sargent, Formulating and estimating dynamic linear rational
+expectations models, \emph{Journal of Economic Dynamics and Control} 2 (1980).
+
+\bibitem{JK20} M.~Jaroci\'nski and P.~Karadi, Deconstructing monetary policy surprises: the role of
+information shocks, \emph{American Economic Journal: Macroeconomics} 12(2) (2020), 1--43.
+
+\bibitem{JK26} M.~Jaroci\'nski and P.~Karadi, Monetary policy surprises with imperfect information,
+ECB Working Paper 3292 (2026).
+
+\bibitem{Jia} C.~Jia, The information effect, policy rule ambiguity, and the decomposition of
+monetary policy surprises, Federal Reserve Bank of Cleveland Working Paper 26-36 (2026).
+
+\bibitem{King} R.~G.~King, Monetary policy and the information content of prices, \emph{Journal of
+Political Economy} 90(2) (1982).
+
+\bibitem{Koch} N.~Kocherlakota, Practical policy evaluation, \emph{Journal of Monetary Economics} 102
+(2019); NBER Working Paper 24643 (2018).
+
+\bibitem{L72} R.~E.~Lucas, Expectations and the neutrality of money, \emph{Journal of Economic
+Theory} 4(2) (1972), 103--124.
+
+\bibitem{L73} R.~E.~Lucas, Some international evidence on output-inflation tradeoffs, \emph{American
+Economic Review} 63(3) (1973).
+
+\bibitem{L76} R.~E.~Lucas, Econometric policy evaluation: a critique, \emph{Carnegie-Rochester
+Conference Series on Public Policy} 1 (1976), 19--46.
+
+\bibitem{MaW} E.~Manuel and C.~K.~Wolf, Identifying policy causal effects from rule changes, draft of
+6 August 2026 (NBER Working Paper 35615).
+
+\bibitem{McC} B.~T.~McCallum, On the observational inequivalence of classical and Keynesian models,
+\emph{Journal of Political Economy} 87(2) (1979), 395--402.
+
+\bibitem{MW} A.~McKay and C.~K.~Wolf, What can time-series regressions tell us about policy
+counterfactuals? \emph{Econometrica} 91(5) (2023), 1695--1725, with Supplemental Material.
+
+\bibitem{Mel} L.~Melosi, Signalling effects of monetary policy, \emph{Review of Economic Studies}
+84(2) (2017); Federal Reserve Bank of Chicago Working Paper 2012-05.
+
+\bibitem{NS} E.~Nakamura and J.~Steinsson, High-frequency identification of monetary non-neutrality:
+the information effect, \emph{Quarterly Journal of Economics} 133(3) (2018), 1283--1330.
+
+\bibitem{Pes} M.~H.~Pesaran, Identification of rational expectations models, \emph{Journal of
+Econometrics} 16 (1981), 375--398; \emph{The Limits to Rational Expectations}, Blackwell, 1987.
+
+\bibitem{Sar} T.~J.~Sargent, The observational equivalence of natural and unnatural rate theories of
+macroeconomics, \emph{Journal of Political Economy} 84(3) (1976), 631--640.
+
+\bibitem{Shim} N.~Shimkin, Estimation and Identification in Dynamical Systems, lecture notes,
+Technion, 2016, Chapter 6 (The steady-state filter).
+
+\bibitem{Wal} K.~F.~Wallis, Econometric implications of the rational expectations hypothesis,
+\emph{Econometrica} 48(1) (1980), 49--73.
+
+\end{thebibliography}
+\end{document}

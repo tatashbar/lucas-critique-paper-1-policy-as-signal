@@ -1,0 +1,11 @@
+seed 20261130, 60 instances per matrix check, 1200 per scalar check; exact rational arithmetic
+T1a reduced form M = B + G K:                         60
+T1e noisy belief measure in one regime: (M, 0); gain:   60
+T1b transport formula (range condition holds):          30
+T1c second structure, same data, other M* (it fails):   30
+T1d extra public signal: coefficients (M, G L):         60
+T2  labeled / announced / secret experiments:           60
+T3  error of the policy-shock construction (both kinds): 60
+P4  counterfactual gain from (K1, V1, Phi1) for Phi* = A Phi1: 60
+T4  two regimes with known ratio: 1057; sign flip (bounds): 1055; conjugate regime: 1156
+ALL STATIC CHECKS PASSED

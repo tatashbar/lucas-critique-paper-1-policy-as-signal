@@ -1,0 +1,10 @@
+seed 20261130
+A1 Riccati and orthogonality of the steady-state filter (exact):      200
+A2 one regime identifies F, S, tau, kappa, lam, Gam/phi, B_j (exact):  200
+A3 counterfactual lag coefficients from identified quantities (exact): 200
+A4 failures (no persistence, full revelation, unrestricted lags):      200
+A5 anticipation effect: one regime fails, two regimes identify:        200
+B1 vector filter against direct conditioning (tolerance 1e-8):         20
+B2 vector recovery of Gam and B_j, F nonsingular (tolerance 1e-6):     20
+B3 singular F: same D_j, different counterfactual:                     20
+ALL DYNAMIC CHECKS PASSED

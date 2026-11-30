@@ -1,0 +1,24 @@
+seed 20261130
+PART 1 static model (2,000,000 draws per rule)
+  rule 1               phi = 0.50: slope of a on u = -0.1572 (theory -0.1573); gain from (s, u) = 0.5621 (theory 0.5618)
+  rule 2               phi = 2.00: slope of a on u = -0.3536 (theory -0.3534); gain from (s, u) = 0.4311 (theory 0.4310)
+  conjugate of rule 1  phi = 1.28: slope of a on u = -0.1573 (theory -0.1573); gain from (s, u) = 0.5618 (theory 0.5618)
+  new rule             phi = 1.00: slope of a on u = -0.0851 (theory -0.0854); gain from (s, u) = 0.6096 (theory 0.6098)
+  two-gain estimate from rules 1 and 2: gamma = 1.4995 (true 1.5), beta = -1.0001 (true -1.0)
+  counterfactual slope for the new rule: predicted -0.0857, simulated -0.0851, slope of rule 1 carried over -0.1572
+  error of carrying the slope of rule 1 over: -0.0721; theory gamma (k1 - k*) = -0.0719
+  conjugate rule: slope -0.1573 against -0.1572 under rule 1 (equal in theory)
+PART 2 belief data with measurement error
+  true gain 0.5618; 300 replications of 20000 observations
+  forecast noise sd 0.0: gain estimate mean 0.5618, sd 0.0000
+  forecast noise sd 0.5: gain estimate mean 0.5620, sd 0.0039; coefficient on the forecast in the joint regression: mean -0.0000, sd 0.0068 (true gamma 1.5)
+  forecast noise sd 2.0: gain estimate mean 0.5617, sd 0.0144; coefficient on the forecast in the joint regression: mean -0.0001, sd 0.0018 (true gamma 1.5)
+PART 3 dynamic model, one regime (1,000,000 periods)
+  from the instrument alone: F = 0.9014 (true 0.90), S = 0.9951 (1.00), tau = 0.5016 (0.50); kappa = 0.4148 (0.4182), lam = 0.5275 (0.5236)
+  information channel Gam/phi = 1.1946 (true 1.20); direct channel B_0 = -0.9937 (-1.0), B_1 = -0.2989 (-0.3)
+  new rule phi* = 2.0 phi, lag coefficients 0..4: predicted -0.593 -0.180 +0.035 +0.011 +0.003
+                                               simulated -0.595 -0.182 +0.035 +0.011 +0.003
+                                               old rule  -0.498 -0.038 +0.139 +0.072 +0.037   (largest error if carried over: 0.144; of the prediction: 0.002)
+  new rule phi* = 0.5 phi, lag coefficients 0..4: predicted -0.499 +0.055 +0.253 +0.181 +0.129
+                                               simulated -0.498 +0.057 +0.255 +0.181 +0.129
+                                               old rule  -0.498 -0.038 +0.139 +0.072 +0.037   (largest error if carried over: 0.117; of the prediction: 0.003)

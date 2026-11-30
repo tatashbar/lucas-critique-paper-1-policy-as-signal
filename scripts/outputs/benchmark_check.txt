@@ -1,0 +1,7 @@
+seed 20261130, 2000 random rational instances
+(1) gain formula from covariances:            2000 of 2000
+(2) slope m = beta + gamma*k:                 2000 of 2000
+(3) two-gain formulas recover (beta, gamma):  1962 of 1962 (instances with k1 = k2 skipped: 38)
+(4) conjugate rule ve/(vs*phi) has the same gain: 2000 of 2000; factorisation of k(phi)-k(phi'): 2000 of 2000
+(5) bound k^2 <= vs/(4 ve), equality iff phi^2 = ve/vs: 2000 of 2000; equality case and an equal-gain pair: ok
+ALL BENCHMARK CHECKS PASSED
