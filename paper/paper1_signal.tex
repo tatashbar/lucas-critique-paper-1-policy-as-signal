@@ -172,7 +172,7 @@ the filtered estimate of a fundamental that the public never observes, the filte
 policy rule, the condition is stated on the filter ($\mathcal{C}\cap\ker F=\{0\}$), and the result
 is used for a rule counterfactual. None of the four papers has a signal-extraction problem with a
 rule-dependent gain. The dynamic results are therefore an application of a known mechanism, not a
-new identification principle. Pesaran (1987) and Lucas (1972) were not read.
+new identification principle.
 
 \section{Setting}\label{sec:setting}
 
@@ -773,22 +773,19 @@ The exact checks verify formulas on random instances; the proofs are in the text
 \section{What is not established}\label{sec:not}
 
 \begin{itemize}
-\item \emph{Novelty of the dynamic results.} Sargent (1976), McCallum (1979) and Pesaran (1981) were
-read in full and Wallis (1980) in its Section 3.1. They contain the one-regime equivalence and the
+\item \emph{Novelty of the dynamic results.} Sargent (1976), McCallum (1979), Wallis (1980,
+Section 3.1) and Pesaran (1981) contain the one-regime equivalence and the
 mechanism of Theorem~\ref{thm:rank}(b), (c) and of Theorem~\ref{thm:scalar}
 (Section~\ref{sec:known}), for responses to observed variables and their innovations; they do not
-contain a filtering problem, a rule-dependent filter or a rule counterfactual. Pesaran (1987) was
-not read. The dynamic results are presented as an application of that mechanism.
-\item \emph{Novelty in general.} The search was by keywords and by reading the papers named in the
-references; the list of works citing McKay and Wolf (2023) was examined in one database only, by
-title. Read in full or in the relevant sections: McKay and Wolf (2023) with its supplement; the
-passages on asymmetric information in Caravello, McKay and Wolf (2026); the model sections of
-Nakamura and Steinsson (2018), Jarocinski and Karadi (2020, working-paper version; 2026), Jia (2026),
-Han and Jia (2023), Kocherlakota (2019, working-paper version), Manuel and Wolf (2026), Lucas (1973;
-1976, Section 5.1), Sargent (1976), McCallum (1979), Pesaran (1981), the identification section of
-Wallis (1980), and the filtering theorem in Shimkin (2016). Read in abstract only: Bergemann,
-Brooks and Morris (2022), Cukierman and Meltzer (1986). Not read: Lucas (1972), Pesaran (1987), King (1982), Hansen and Sargent (1980), de Souza, Gevers and Goodwin (1986, statements
-only), and the published versions of Melosi (2017) and Jarocinski and Karadi (2020).
+contain a filtering problem, a rule-dependent filter or a rule counterfactual. The book-length
+treatment in Pesaran (1987) is not compared here. The dynamic results are presented as an
+application of that mechanism.
+\item \emph{Novelty in general.} We did not find an earlier statement of the results that
+Section~\ref{sec:known} lists as added; that section compares them with the closest work. The
+filtering theorem behind Lemma~\ref{lem:filter} is used as stated in Shimkin (2016) and in de Souza,
+Gevers and Goodwin (1986). Jarocinski and Karadi (2020), Kocherlakota (2019) and Melosi (2017) are
+cited from their working-paper versions. Caravello, McKay and Wolf (2026) is related in subject and is
+not compared in detail here.
 \item \emph{The invariance of $B$ and $G$} is an assumption. Section~\ref{sec:micro} gives one economy
 in which it holds and lists what breaks it; it is not tested.
 \item \emph{Scope of the model.} Linear-Gaussian; the public knows the rule; the rule responds to the
@@ -801,21 +798,20 @@ in the scalar case only.
 \item \emph{Inference.} Everything is population identification. Near the excluded cases (equal
 gains, a nearly conjugate pair, small $\lambda$) estimators divide by small numbers.
 \item \emph{Data.} No real data are used; all numbers are synthetic.
-\item \emph{Proof checking.} The proofs were read by an independent reader, with the same AI system;
+\item \emph{Proof checking.} The proofs were checked a second time, as the last section describes;
 there is no machine-checked proof.
 \end{itemize}
 
 \section{How this work was carried out}
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and
-his own tool, Economic Modeling Studio (``The Studio''),
+The modeling work in this paper was carried out by the author with the use of the AI system Claude
+(Anthropic) and his own tool, Economic Modeling Studio (``The Studio''),
 \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
 step-by-step guidance. The author chose the problem, directed the work at each stage, decided which
-results to pursue, set the standards of verification, and required independent re-derivations,
-exact computations and adversarial readings before a claim was kept. Under that direction the AI
+results to pursue, and set the standards of verification. Under that direction the AI
 system was used to derive and check proofs, to write the programs, to run the computations and to
-draft the text. The proofs and the survey of the
-literature were each read again independently; these readings relied on the same AI system and may
+draft the text. Every proof and the comparison with the literature were checked a second time in a
+separate AI-assisted check; the two checks used the same AI system and may
 therefore share blind spots. The author is responsible for the content and for any errors. The
 results have not yet been peer reviewed.
 

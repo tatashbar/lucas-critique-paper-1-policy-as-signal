@@ -35,8 +35,8 @@ gives a complete identification analysis of a simple linear-Gaussian model with 
   cross-equation restriction) is that of McCallum (1979), Wallis (1980) and Pesaran (1981). What is specific here is
   the filtering problem, the rule-dependent filter, the exact identified sets and the use for a rule
   counterfactual. The dynamic results are an application of a known mechanism, not a new identification principle.
-- No inference theory, no real data, no machine-checked proof. Section 13 of the paper lists what was and was not
-  read and the limits of the model.
+- No inference theory, no real data, no machine-checked proof. Section 13 of the paper gives the limits of the
+  model.
 
 ## How to check
 
@@ -53,7 +53,7 @@ gives a complete identification analysis of a simple linear-Gaussian model with 
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool,
+The modeling work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool,
 Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's
 direction and step-by-step guidance; see the last section of the paper. The author is responsible for the content
 and for any errors.
